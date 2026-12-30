@@ -20,11 +20,11 @@ resource "aws_vpc_security_group_egress_rule" "allow_public_https" {
 }
 
 resource "aws_vpc_security_group_egress_rule" "allow_db_access" {
-  security_group_id = aws_security_group.app_server.id
+  security_group_id            = aws_security_group.app_server.id
   referenced_security_group_id = aws_security_group.db_instance.id
-  ip_protocol       = "tcp"
-  from_port         = 5432
-  to_port           = 5432
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
 }
 
 resource "aws_security_group" "db_instance" {
